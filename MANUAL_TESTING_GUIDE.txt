@@ -1,0 +1,217 @@
+/// Manual Testing Script for Phase 2
+/// This is a standalone verification script
+/// Copy-paste sections into main() to test
+
+void main() async {
+  print('''
+╔═══════════════════════════════════════════════════════════════╗
+║          PHASE 2 FUNCTIONALITY CHECK                         ║
+║     Manual Test Script - Follow the instructions below       ║
+╚═══════════════════════════════════════════════════════════════╝
+''');
+
+  print('''
+┌─ STEP 1: Run the App
+├─ Open terminal in project directory
+├─ Run: flutter run
+└─ Wait for app to load on device/emulator
+
+┌─ STEP 2: Verify Phase 1 Features (Basic System)
+├─ ✓ Dashboard shows total balance
+├─ ✓ Dashboard shows income & expense totals
+├─ ✓ Dashboard shows recent transactions
+├─ ✓ Can tap "Tambah Transaksi" button to add transaction
+├─ ✓ Transaction form validates amount > 0
+└─ ✓ Transaction added shows on dashboard
+
+┌─ STEP 3: Verify Phase 2 Features (New)
+│
+├─ 3.1 TRANSFER SCREEN
+│ ├─ Tap menu button (☰) in AppBar
+│ ├─ Select "Transfer Dana"
+│ ├─ Test Mode 1: "Antar Akun"
+│ │  ├─ Select source account (e.g., Bank BCA)
+│ │  ├─ Select destination account (e.g., E-wallet)
+│ │  ├─ ✓ Destination excludes source account
+│ │  ├─ Enter amount (e.g., 100000)
+│ │  ├─ Tap "Proses Transfer"
+│ │  ├─ ✓ Success snackbar shows
+│ │  └─ ✓ Dashboard balances updated
+│ │
+│ └─ Test Mode 2: "Ke Goal"
+│    ├─ ✓ Different dropdowns for destination
+│    ├─ Shows goals instead of accounts
+│    └─ Works same as Mode 1
+│
+├─ 3.2 GOAL SCREEN
+│ ├─ Tap menu button (☰) in AppBar
+│ ├─ Select "Target & Goal"
+│ ├─ Verify existing goals display
+│ ├─ Tap "+" button
+│ ├─ Fill goal form:
+│ │  ├─ Name: "Dana Liburan"
+│ │  ├─ Target: 5000000
+│ │  ├─ Description: (optional) "Liburan akhir tahun"
+│ │  └─ Target Date: (optional)
+│ ├─ Tap "Buat"
+│ ├─ ✓ Goal appears in list
+│ ├─ ✓ Shows progress bar at 0%
+│ ├─ ✓ Expandable to show details
+│ ├─ Expand goal and verify:
+│ │  ├─ ✓ Progress percentage (0%)
+│ │  ├─ ✓ Current vs Target amount
+│ │  ├─ ✓ Description shows
+│ │  └─ ✓ Edit & Delete buttons available
+│ └─ Tap goal edit button (✏️)
+│    ├─ Form pre-fills with current data
+│    ├─ Change target to 6000000
+│    ├─ Tap "Simpan"
+│    └─ ✓ Goal updates on list
+│
+├─ 3.3 DASHBOARD UPDATES
+│ ├─ Return to Dashboard
+│ ├─ Scroll down slightly
+│ ├─ ✓ See "Target & Goal" card
+│ ├─ Shows overall progress:
+│ │  ├─ ✓ Progress bar
+│ │  ├─ ✓ Percentage (e.g., 0%)
+│ │  └─ ✓ "Lihat Semua" button
+│ └─ Tap "Lihat Semua" goes to Goal Screen
+│
+├─ 3.4 TEST ACTUAL TRANSFER
+│ ├─ Dashboard: Take note of account balances
+│ ├─ Open Transfer Screen
+│ ├─ Transfer 200k from Bank to E-wallet
+│ ├─ ✓ Success message shows
+│ ├─ ✓ Dashboard updates instantly:
+│ │  ├─ Bank balance decreased
+│ │  └─ E-wallet balance increased
+│ ├─ ✓ Transaction appears in "Transaksi Terbaru"
+│ └─ Transaction type shows "transfer"
+│
+├─ 3.5 TEST TRANSFER TO GOAL
+│ ├─ Dashboard: Check cash balance
+│ ├─ Open Transfer Screen
+│ ├─ Select "Ke Goal" mode
+│ ├─ From: Cash account
+│ ├─ To: "Dana Liburan" goal
+│ ├─ Amount: 500000
+│ ├─ Tap "Proses Transfer"
+│ ├─ ✓ Success message shows
+│ ├─ ✓ Cash balance on dashboard decreased
+│ ├─ ✓ Goal card progress updates:
+│ │  ├─ Progress bar increases
+│ │  ├─ Percentage increases (500k/5M = 10%)
+│ │  └─ "500,000 / 5,000,000" shows
+│ └─ ✓ Transaction recorded
+│
+├─ 3.6 TEST VALIDATION
+│ ├─ Try transferring with empty amount
+│ ├─ ✓ Error snackbar or validation message
+│ ├─ Try transferring 0 amount
+│ ├─ ✓ Validation prevents it
+│ ├─ Try selecting same account for transfer
+│ ├─ ✓ Destination excludes source
+│ └─ Try transferring more than account balance
+│    └─ ✓ Shows error message
+│
+└─ STEP 4: Verify Data Persistence
+  ├─ Close and reopen the app
+  ├─ ✓ All accounts still there
+  ├─ ✓ All transactions still there
+  ├─ ✓ All goals still there
+  ├─ ✓ Goal progress values preserved
+  └─ ✓ Transfer history maintained
+
+╔═══════════════════════════════════════════════════════════════╗
+║                   EXPECTED RESULTS                           ║
+╚═══════════════════════════════════════════════════════════════╝
+
+✅ All Phase 1 features work
+   • Account management
+   • Transaction tracking
+   • Category organization
+   • Balance calculations
+
+✅ All Phase 2 features work
+   • Goal creation & editing
+   • Goal progress tracking
+   • Transfer between accounts
+   • Transfer to goals
+   • Dashboard integration
+
+✅ State Management
+   • Real-time UI updates (GetX reactive)
+   • Data persists after app restart
+   • Controllers properly initialized
+
+✅ Validation & Error Handling
+   • Form validation prevents invalid input
+   • Error messages display appropriately
+   • Balance checks prevent overspending
+
+╔═══════════════════════════════════════════════════════════════╗
+║                   TESTING CHECKLIST                          ║
+╚═══════════════════════════════════════════════════════════════╝
+
+PHASE 1 - Core System:
+  [ ] Dashboard displays correctly
+  [ ] Account balances show
+  [ ] Income & expense totals correct
+  [ ] Recent transactions display
+  [ ] Add transaction works
+  [ ] Form validation working
+
+PHASE 2 - Goals:
+  [ ] Goal screen accessible
+  [ ] Can create goals
+  [ ] Can edit goals
+  [ ] Can delete goals
+  [ ] Progress bar shows correctly
+  [ ] Progress percentage calculated
+  [ ] Goal amount persists
+
+PHASE 2 - Transfers:
+  [ ] Transfer screen accessible
+  [ ] Antar Akun mode works
+  [ ] Ke Goal mode works
+  [ ] Balances update correctly
+  [ ] Transactions created
+  [ ] Dashboard updates instantly
+
+PHASE 2 - Integration:
+  [ ] Dashboard shows goal card
+  [ ] Goal progress updates
+  [ ] Menu navigation working
+  [ ] All screens accessible
+  [ ] Data persists after restart
+
+DATA INTEGRITY:
+  [ ] Debit/credit always match
+  [ ] No balance corruption
+  [ ] All transactions recorded
+  [ ] Goal amounts correct
+
+═══════════════════════════════════════════════════════════════════
+
+TROUBLESHOOTING:
+
+If Transfer doesn't work:
+  → Check HiveService.transferBetweenAccounts() is called
+  → Verify both accounts exist
+  → Check balance is sufficient
+  → Look at error in console
+
+If Goal doesn't update:
+  → Verify GoalController.loadGoals() called
+  → Check Goal model has currentAmount field
+  → Verify Hive adapter generated (goal.g.dart exists)
+
+If Dashboard doesn't update:
+  → Restart app completely
+  → Check GetX controllers are put() in main.dart
+  → Verify Obx widgets wrapping dynamic content
+
+═══════════════════════════════════════════════════════════════════
+''');
+}
